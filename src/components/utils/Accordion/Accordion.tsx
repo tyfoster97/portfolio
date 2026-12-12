@@ -1,26 +1,6 @@
-import React from 'react'
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  makeStyles,
-} from '@material-ui/core'
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
+import React, { useState } from 'react'
 
-const useStyles = makeStyles((theme) => ({
-  root: {
-    backgroundColor: theme.palette.info.light,
-    color: theme.palette.getContrastText(theme.palette.info.light),
-    marginBottom: theme.spacing(1.5),
-    width: '100%',
-  },
-  icon: {
-    color: theme.palette.getContrastText(theme.palette.info.light),
-  },
-  details: {
-    backgroundColor: theme.palette.info.dark,
-  },
-}))
+// TODO: redesign - was MUI Accordion/AccordionSummary/AccordionDetails + ExpandMoreIcon
 
 type Props = {
   summary: JSX.Element
@@ -28,17 +8,19 @@ type Props = {
 }
 
 const SiteAccordion = ({ summary, details }: Props) => {
-  const classes = useStyles()
+  const [open, setOpen] = useState(false)
 
   return (
-    <Accordion className={classes.root}>
-      <AccordionSummary
-        expandIcon={<ExpandMoreIcon className={classes.icon} />}
+    <div style={{ width: '100%', marginBottom: '0.75rem' }}>
+      <div
+        onClick={() => setOpen((v) => !v)}
+        style={{ cursor: 'pointer', padding: '0.5rem' }}
       >
         {summary}
-      </AccordionSummary>
-      <AccordionDetails className={classes.details}>{details}</AccordionDetails>
-    </Accordion>
+        <span style={{ float: 'right' }}>{open ? '▲' : '▼'}</span>
+      </div>
+      {open && <div style={{ padding: '0.5rem' }}>{details}</div>}
+    </div>
   )
 }
 

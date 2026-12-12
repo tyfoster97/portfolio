@@ -1,36 +1,23 @@
-import { Grid, makeStyles, Typography } from '@material-ui/core'
 import React from 'react'
-import { miscColors } from '../../themes/theme'
+
+// TODO: redesign - was MUI Grid/Typography + makeStyles
+
 import { PageWrapper } from '../utils'
 import PROJECTS from './data'
 import ProjectCard from './Project'
 
-const useStyles = makeStyles((theme) => ({
-  root: {
-    maxWidth: '600px',
-    textAlign: 'center',
-  },
-  title: {
-    color: theme.palette.getContrastText(miscColors.tardis),
-    margin: theme.spacing(2),
-  },
-}))
-
 const Projects = () => {
-  const classes = useStyles()
   return (
     <PageWrapper>
-      <Grid className={classes.root} container direction='column'>
-        <Typography variant='h4' className={classes.title}>
-          {PROJECTS.name}
-        </Typography>
+      <div style={{ maxWidth: '600px', textAlign: 'center' }}>
+        <h2>{PROJECTS.name}</h2>
         {PROJECTS.items &&
           PROJECTS.items.map((project) => {
             return (
               <ProjectCard key={`project-${project.name}`} project={project} />
             )
           })}
-      </Grid>
+      </div>
     </PageWrapper>
   )
 }

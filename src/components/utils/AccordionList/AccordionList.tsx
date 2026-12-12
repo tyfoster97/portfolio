@@ -1,71 +1,43 @@
 import React from 'react'
-import { Grid, Typography, Theme, Chip } from '@material-ui/core'
-import { makeStyles } from '@material-ui/core/styles'
+
+// TODO: redesign - was MUI Grid/Typography/Chip + makeStyles
 
 import List from '../../../utils/List'
-import { miscColors } from '../../../themes/theme'
 import SiteAccordion from '../Accordion/Accordion'
-
-const useStyles = makeStyles((theme: Theme) => ({
-  root: {
-    maxWidth: '600px',
-    textAlign: 'center',
-  },
-  title: {
-    color: theme.palette.getContrastText(miscColors.tardis),
-    margin: theme.spacing(2),
-  },
-  heading: {
-    fontWeight: 'bold',
-  },
-  chip: {
-    backgroundColor: theme.palette.primary.main,
-    color: theme.palette.getContrastText(theme.palette.primary.main),
-    fontSize: 16,
-    margin: theme.spacing(1),
-  },
-}))
 
 type Props = {
   items: List<List<string>>
 }
 
 const AccordionList = ({ items }: Props) => {
-  const classes = useStyles()
-
   return (
-    <Grid className={classes.root} container direction='column'>
-      <Typography variant='h4' className={classes.title}>
-        {items.name}
-      </Typography>
+    <div style={{ maxWidth: '600px', textAlign: 'center' }}>
+      <h2>{items.name}</h2>
       {items.items &&
         items.items.map((listItems) => {
           return (
             <SiteAccordion
               key={`${items.name}-${listItems.name}`}
-              summary={
-                <Typography variant='h6' className={classes.heading}>
-                  {listItems.name}
-                </Typography>
-              }
+              summary={<span style={{ fontWeight: 'bold' }}>{listItems.name}</span>}
               details={
-                <Grid container direction='row' justifyContent='space-between'>
+                <div style={{ display: 'flex', flexWrap: 'wrap' }}>
                   {listItems.items &&
                     listItems.items.map((item) => {
                       return (
-                        <Chip
-                          className={classes.chip}
+                        <span
                           key={`${listItems.name}-${item}`}
-                          label={item}
-                        />
+                          style={{ margin: '0.25rem', padding: '0.25rem 0.5rem', border: '1px solid #ccc', borderRadius: '1rem' }}
+                        >
+                          {item}
+                        </span>
                       )
                     })}
-                </Grid>
+                </div>
               }
             />
           )
         })}
-    </Grid>
+    </div>
   )
 }
 

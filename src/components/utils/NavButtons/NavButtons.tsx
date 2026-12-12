@@ -1,56 +1,36 @@
-import { Button, Grid, makeStyles } from '@material-ui/core'
 import React from 'react'
-import { useHistory } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
-const useStyles = makeStyles((theme) => ({
-  button: {
-    margin: theme.spacing(2),
-  },
-}))
+// TODO: redesign - was MUI Button/Grid + makeStyles; useHistory -> useNavigate
 
 const NavButtons = () => {
-  const classes = useStyles()
-  const history = useHistory()
+  const navigate = useNavigate()
 
   return (
-    <Grid container justifyContent='space-evenly'>
-      <Button
-        className={classes.button}
-        variant='contained'
-        color='primary'
-        onClick={() => history.push('/about')}
-      >
+    <div style={{ display: 'flex', justifyContent: 'space-evenly', flexWrap: 'wrap' }}>
+      <button style={{ margin: '0.5rem' }} onClick={() => navigate('/about')}>
         About
-      </Button>
-      <Button
-        className={classes.button}
-        variant='contained'
-        color='primary'
+      </button>
+      <a
+        style={{ margin: '0.5rem' }}
         href='https://github.com/tyfoster97'
         target='_blank'
         rel='noopener noreferrer'
       >
         GitHub
-      </Button>
-      <Button
-        className={classes.button}
-        variant='contained'
-        color='primary'
+      </a>
+      <a
+        style={{ margin: '0.5rem' }}
         href='https://linkedin.com/in/ty-foster'
         target='_blank'
         rel='noopener noreferrer'
       >
         LinkedIn
-      </Button>
-      <Button
-        className={classes.button}
-        variant='contained'
-        color='primary'
-        onClick={() => history.push('/projects')}
-      >
+      </a>
+      <button style={{ margin: '0.5rem' }} onClick={() => navigate('/projects')}>
         Projects
-      </Button>
-    </Grid>
+      </button>
+    </div>
   )
 }
 

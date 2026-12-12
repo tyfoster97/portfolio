@@ -1,25 +1,9 @@
 import React from 'react'
-import { Button, Grid, makeStyles, Typography } from '@material-ui/core'
+
+// TODO: redesign - was MUI Button/Grid/Typography + makeStyles
+
 import Project, { getDuration } from '../../utils/Project'
 import SiteAccordion from '../utils/Accordion/Accordion'
-
-const useStyles = makeStyles((theme) => ({
-  root: {
-    textAlign: 'left',
-  },
-  button: {
-    color: theme.palette.getContrastText(theme.palette.info.dark),
-  },
-  content: {
-    margin: theme.spacing(0.5),
-  },
-  section: {
-    marginTop: theme.spacing(2),
-  },
-  sectionHeading: {
-    fontWeight: 'bold',
-  },
-}))
 
 const defaultProject: Project = {
   name: 'Project',
@@ -48,108 +32,61 @@ type Props = {
 }
 
 const ProjectSummary = ({ name, duration }: SummaryProps) => {
-  const classes = useStyles()
   return (
-    <Grid
-      container
-      direction='row'
-      justifyContent='space-between'
-      alignItems='center'
-    >
-      <Grid item>
-        <Typography variant='h6' className={classes.sectionHeading}>
-          {name}
-        </Typography>
-      </Grid>
-      <Grid item>
-        <Typography variant='body1'>{duration}</Typography>
-      </Grid>
-    </Grid>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+      <span style={{ fontWeight: 'bold' }}>{name}</span>
+      <span>{duration}</span>
+    </div>
   )
 }
 
 const ProjectDetails = (props: DetailsProps) => {
-  const classes = useStyles()
   const { name, demoUrl, description, imageUrl, skills, sourceUrl } = props
 
   return (
-    <Grid className={classes.root} container direction='column'>
+    <div style={{ textAlign: 'left' }}>
       {imageUrl && (
-        <Grid className={classes.section} item>
+        <div style={{ marginTop: '1rem' }}>
           <img src={imageUrl} alt='software demo screenshot' />
-        </Grid>
+        </div>
       )}
       {description && (
-        <Grid className={classes.section} item>
-          <Grid container direction='column'>
-            <Typography variant='body1' className={classes.sectionHeading}>
-              Description
-            </Typography>
-            {description.map((line, i) => {
-              return (
-                <Typography
-                  key={`${name}-desc-${i}`}
-                  variant='body2'
-                  className={classes.content}
-                >
-                  {`- ${line}`}
-                </Typography>
-              )
-            })}
-          </Grid>
-        </Grid>
+        <div style={{ marginTop: '1rem' }}>
+          <div style={{ fontWeight: 'bold' }}>Description</div>
+          {description.map((line, i) => (
+            <div key={`${name}-desc-${i}`} style={{ marginLeft: '0.5rem' }}>
+              {`- ${line}`}
+            </div>
+          ))}
+        </div>
       )}
-      {skills.length && (
-        <Grid className={classes.section} item>
-          <Typography variant='body1' className={classes.sectionHeading}>
-            Skills
-          </Typography>
-          <Grid container direction='row'>
-            {skills.map((skill) => {
-              return (
-                <Typography
-                  key={`${name}-skill-${skill}`}
-                  variant='body2'
-                  className={classes.content}
-                >
-                  {skill}
-                </Typography>
-              )
-            })}
-          </Grid>
-        </Grid>
+      {skills.length > 0 && (
+        <div style={{ marginTop: '1rem' }}>
+          <div style={{ fontWeight: 'bold' }}>Skills</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+            {skills.map((skill) => (
+              <span key={`${name}-skill-${skill}`} style={{ margin: '0.25rem' }}>
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
       )}
       {(demoUrl || sourceUrl) && (
-        <Grid className={classes.section} item>
-          <Grid container direction='row'>
-            {demoUrl && (
-              <Button
-                className={classes.button}
-                variant='outlined'
-                color='primary'
-                href={demoUrl}
-                target='_blank'
-                rel='noopener noreferrer'
-              >
-                View Demo
-              </Button>
-            )}
-            {sourceUrl && (
-              <Button
-                className={classes.button}
-                variant='outlined'
-                color='primary'
-                href={sourceUrl}
-                target='_blank'
-                rel='noopener noreferrer'
-              >
-                View Source
-              </Button>
-            )}
-          </Grid>
-        </Grid>
+        <div style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem' }}>
+          {demoUrl && (
+            <a href={demoUrl} target='_blank' rel='noopener noreferrer'>
+              View Demo
+            </a>
+          )}
+          {sourceUrl && (
+            <a href={sourceUrl} target='_blank' rel='noopener noreferrer'>
+              View Source
+            </a>
+          )}
+        </div>
       )}
-    </Grid>
+    </div>
   )
 }
 

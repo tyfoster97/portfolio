@@ -1,32 +1,24 @@
-import { Grid, makeStyles, Typography } from '@material-ui/core'
-import React from 'react'
-import { useCallback } from 'react'
-import { useHistory } from 'react-router-dom'
-import { miscColors } from '../../../themes/theme'
+import React, { useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
+
+// TODO: redesign - was MUI Grid/Typography + makeStyles; useHistory -> useNavigate
+
 import NavButtons from '../NavButtons/NavButtons'
 
-const useStyles = makeStyles((theme) => ({
-  title: {
-    color: theme.palette.getContrastText(miscColors.tardis),
-    cursor: 'pointer',
-    margin: theme.spacing(2),
-    textAlign: 'center',
-    textDecoration: 'none',
-  },
-}))
-
 const SiteHeader = () => {
-  const classes = useStyles()
-  const history = useHistory()
-  const handleClick = useCallback(() => history.push('/'), [history])
+  const navigate = useNavigate()
+  const handleClick = useCallback(() => navigate('/'), [navigate])
 
   return (
-    <Grid container direction='column'>
-      <Typography variant='h2' className={classes.title} onClick={handleClick}>
+    <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+      <h2
+        style={{ cursor: 'pointer', textAlign: 'center' }}
+        onClick={handleClick}
+      >
         Ty Foster
-      </Typography>
+      </h2>
       <NavButtons />
-    </Grid>
+    </div>
   )
 }
 
