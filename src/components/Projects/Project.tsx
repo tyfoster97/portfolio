@@ -1,9 +1,5 @@
 import React from 'react'
-
-// TODO: redesign - was MUI Button/Grid/Typography + makeStyles
-
 import Project, { getDuration } from '../../utils/Project'
-import SiteAccordion from '../utils/Accordion/Accordion'
 
 const defaultProject: Project = {
   name: 'Project',
@@ -13,99 +9,82 @@ const defaultProject: Project = {
   skills: ['typing', 'Git'],
 }
 
-type DetailsProps = {
-  name: string
-  demoUrl?: string
-  description: string[]
-  imageUrl?: string
-  skills: string[]
-  sourceUrl?: string
-}
-
-type SummaryProps = {
-  name: string
-  duration: string
-}
-
 type Props = {
   project: Project
 }
 
-const ProjectSummary = ({ name, duration }: SummaryProps) => {
-  return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-      <span style={{ fontWeight: 'bold' }}>{name}</span>
-      <span>{duration}</span>
-    </div>
-  )
-}
-
-const ProjectDetails = (props: DetailsProps) => {
-  const { name, demoUrl, description, imageUrl, skills, sourceUrl } = props
+const ProjectCard = ({ project }: Props) => {
+  const { name, description, skills, sourceUrl, demoUrl, imageUrl } = project
 
   return (
-    <div style={{ textAlign: 'left' }}>
+    <div className='flex flex-col rounded-xl border border-white/10 bg-white/5 p-6 hover:border-indigo-500/40 hover:bg-white/[0.07] transition-all duration-200 h-full'>
+      {/* Header */}
+      <div className='mb-4'>
+        <h3 className='text-lg font-semibold text-white'>{name}</h3>
+        <p className='text-sm text-slate-400 mt-1'>{getDuration(project)}</p>
+      </div>
+
+      {/* Image */}
       {imageUrl && (
-        <div style={{ marginTop: '1rem' }}>
-          <img src={imageUrl} alt='software demo screenshot' />
-        </div>
+        <img
+          src={imageUrl}
+          alt={`${name} screenshot`}
+          className='rounded-lg mb-4 w-full object-cover'
+        />
       )}
-      {description && (
-        <div style={{ marginTop: '1rem' }}>
-          <div style={{ fontWeight: 'bold' }}>Description</div>
+
+      {/* Description */}
+      {description && description.length > 0 && (
+        <ul className='space-y-1 mb-4 flex-1'>
           {description.map((line, i) => (
-            <div key={`${name}-desc-${i}`} style={{ marginLeft: '0.5rem' }}>
-              {`- ${line}`}
-            </div>
+            <li key={i} className='text-sm text-slate-300 flex gap-2'>
+              <span className='text-indigo-400 flex-shrink-0 mt-0.5'>›</span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Skills */}
+      {skills.length > 0 && (
+        <div className='flex flex-wrap gap-1.5 mb-4'>
+          {skills.map((skill) => (
+            <span
+              key={skill}
+              className='px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
+            >
+              {skill}
+            </span>
           ))}
         </div>
       )}
-      {skills.length > 0 && (
-        <div style={{ marginTop: '1rem' }}>
-          <div style={{ fontWeight: 'bold' }}>Skills</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-            {skills.map((skill) => (
-              <span key={`${name}-skill-${skill}`} style={{ margin: '0.25rem' }}>
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
+
+      {/* Links */}
       {(demoUrl || sourceUrl) && (
-        <div style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem' }}>
+        <div className='flex gap-3 mt-auto pt-4 border-t border-white/10'>
           {demoUrl && (
-            <a href={demoUrl} target='_blank' rel='noopener noreferrer'>
-              View Demo
+            <a
+              href={demoUrl}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='text-sm text-indigo-400 hover:text-indigo-300 font-medium transition-colors duration-200'
+            >
+              View Demo →
             </a>
           )}
           {sourceUrl && (
-            <a href={sourceUrl} target='_blank' rel='noopener noreferrer'>
-              View Source
+            <a
+              href={sourceUrl}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='text-sm text-indigo-400 hover:text-indigo-300 font-medium transition-colors duration-200'
+            >
+              View Source →
             </a>
           )}
         </div>
       )}
     </div>
-  )
-}
-
-const ProjectCard = ({ project }: Props) => {
-  return (
-    <SiteAccordion
-      summary={
-        <ProjectSummary name={project.name} duration={getDuration(project)} />
-      }
-      details={
-        <ProjectDetails
-          name={project.name}
-          description={project.description}
-          skills={project.skills}
-          sourceUrl={project.sourceUrl}
-          demoUrl={project.demoUrl}
-        />
-      }
-    />
   )
 }
 

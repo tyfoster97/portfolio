@@ -1,25 +1,35 @@
 import React, { useState } from 'react'
 
-// TODO: redesign - was MUI Accordion/AccordionSummary/AccordionDetails + ExpandMoreIcon
-
 type Props = {
-  summary: JSX.Element
-  details: JSX.Element
+  summary: React.ReactNode
+  details: React.ReactNode
 }
 
 const SiteAccordion = ({ summary, details }: Props) => {
   const [open, setOpen] = useState(false)
 
   return (
-    <div style={{ width: '100%', marginBottom: '0.75rem' }}>
-      <div
+    <div className='border border-white/10 rounded-lg mb-3 overflow-hidden'>
+      <button
+        className='w-full flex items-center justify-between px-5 py-4 text-left bg-white/5 hover:bg-white/10 transition-colors duration-200 cursor-pointer'
         onClick={() => setOpen((v) => !v)}
-        style={{ cursor: 'pointer', padding: '0.5rem' }}
+        aria-expanded={open}
       >
-        {summary}
-        <span style={{ float: 'right' }}>{open ? '▲' : '▼'}</span>
-      </div>
-      {open && <div style={{ padding: '0.5rem' }}>{details}</div>}
+        <span className='flex-1'>{summary}</span>
+        <svg
+          className={`w-5 h-5 text-indigo-400 flex-shrink-0 ml-3 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          fill='none'
+          stroke='currentColor'
+          viewBox='0 0 24 24'
+        >
+          <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M19 9l-7 7-7-7' />
+        </svg>
+      </button>
+      {open && (
+        <div className='px-5 py-4 bg-white/[0.03] border-t border-white/10'>
+          {details}
+        </div>
+      )}
     </div>
   )
 }

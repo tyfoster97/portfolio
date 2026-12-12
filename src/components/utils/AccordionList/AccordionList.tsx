@@ -1,7 +1,4 @@
 import React from 'react'
-
-// TODO: redesign - was MUI Grid/Typography/Chip + makeStyles
-
 import List from '../../../utils/List'
 import SiteAccordion from '../Accordion/Accordion'
 
@@ -11,32 +8,32 @@ type Props = {
 
 const AccordionList = ({ items }: Props) => {
   return (
-    <div style={{ maxWidth: '600px', textAlign: 'center' }}>
-      <h2>{items.name}</h2>
+    <div className='w-full'>
+      <h1 className='text-4xl font-bold text-white mb-10'>{items.name}</h1>
       {items.items &&
-        items.items.map((listItems) => {
-          return (
-            <SiteAccordion
-              key={`${items.name}-${listItems.name}`}
-              summary={<span style={{ fontWeight: 'bold' }}>{listItems.name}</span>}
-              details={
-                <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-                  {listItems.items &&
-                    listItems.items.map((item) => {
-                      return (
-                        <span
-                          key={`${listItems.name}-${item}`}
-                          style={{ margin: '0.25rem', padding: '0.25rem 0.5rem', border: '1px solid #ccc', borderRadius: '1rem' }}
-                        >
-                          {item}
-                        </span>
-                      )
-                    })}
-                </div>
-              }
-            />
-          )
-        })}
+        items.items.map((listItems) => (
+          <SiteAccordion
+            key={`${items.name}-${listItems.name}`}
+            summary={
+              <span className='text-base font-semibold text-white'>
+                {listItems.name}
+              </span>
+            }
+            details={
+              <div className='flex flex-wrap gap-2'>
+                {listItems.items &&
+                  listItems.items.map((item) => (
+                    <span
+                      key={`${listItems.name}-${item}`}
+                      className='px-3 py-1 rounded-full text-sm font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
+                    >
+                      {item}
+                    </span>
+                  ))}
+              </div>
+            }
+          />
+        ))}
     </div>
   )
 }
