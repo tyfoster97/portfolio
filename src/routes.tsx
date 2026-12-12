@@ -1,23 +1,16 @@
-import React /*, { useState }*/ from 'react'
-import { Redirect, Route, Switch, withRouter } from 'react-router-dom'
-import { About, AdminRoutes, Home, Projects } from './components'
+import React from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { About, Home, Projects } from './components'
 
-const Routes = () => {
-  //const [errorMessage, setErrorMessage] = useState('')
-  //const [snackBarOpen, setSnackBarOpen] = useState(false)
-
+const AppRoutes = () => {
   return (
-    <>
-      <Switch>
-        <Route exact path='/' component={Home} />
-        <Route path='/about' component={About} />
-        <Route path='/projects' component={Projects} />
-        <Route path='/admin' component={AdminRoutes} />
-
-        <Redirect to='/' />
-      </Switch>
-    </>
+    <Routes>
+      <Route path='/' element={<Home />} />
+      <Route path='/about' element={<About />} />
+      <Route path='/projects' element={<Projects />} />
+      <Route path='*' element={<Navigate to='/' replace />} />
+    </Routes>
   )
 }
 
-export default withRouter(Routes)
+export default AppRoutes

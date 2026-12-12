@@ -1,44 +1,44 @@
 import React from 'react'
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  makeStyles,
-} from '@material-ui/core'
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
-
-const useStyles = makeStyles((theme) => ({
-  root: {
-    backgroundColor: theme.palette.info.light,
-    color: theme.palette.getContrastText(theme.palette.info.light),
-    marginBottom: theme.spacing(1.5),
-    width: '100%',
-  },
-  icon: {
-    color: theme.palette.getContrastText(theme.palette.info.light),
-  },
-  details: {
-    backgroundColor: theme.palette.info.dark,
-  },
-}))
+import { AccordionRoot, AccordionItem, AccordionItemTrigger, AccordionItemContent, Box } from '@chakra-ui/react'
 
 type Props = {
-  summary: JSX.Element
-  details: JSX.Element
+  summary: React.ReactNode
+  details: React.ReactNode
 }
 
 const SiteAccordion = ({ summary, details }: Props) => {
-  const classes = useStyles()
-
   return (
-    <Accordion className={classes.root}>
-      <AccordionSummary
-        expandIcon={<ExpandMoreIcon className={classes.icon} />}
+    <AccordionRoot collapsible mb={3}>
+      <AccordionItem
+        value='item'
+        border='1px solid'
+        borderColor='whiteAlpha.100'
+        borderRadius='lg'
+        overflow='hidden'
       >
-        {summary}
-      </AccordionSummary>
-      <AccordionDetails className={classes.details}>{details}</AccordionDetails>
-    </Accordion>
+        <AccordionItemTrigger
+          px={5}
+          py={4}
+          bg='whiteAlpha.50'
+          _hover={{ bg: 'whiteAlpha.100' }}
+          transition='background 0.2s'
+          cursor='pointer'
+        >
+          <Box flex='1' textAlign='left'>
+            {summary}
+          </Box>
+        </AccordionItemTrigger>
+        <AccordionItemContent
+          px={5}
+          py={4}
+          bg='rgba(255,255,255,0.03)'
+          borderTop='1px solid'
+          borderColor='whiteAlpha.100'
+        >
+          {details}
+        </AccordionItemContent>
+      </AccordionItem>
+    </AccordionRoot>
   )
 }
 

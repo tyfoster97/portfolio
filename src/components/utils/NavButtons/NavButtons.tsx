@@ -1,56 +1,58 @@
-import { Button, Grid, makeStyles } from '@material-ui/core'
 import React from 'react'
-import { useHistory } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router-dom'
+import { HStack, Stack, Link } from '@chakra-ui/react'
 
-const useStyles = makeStyles((theme) => ({
-  button: {
-    margin: theme.spacing(2),
-  },
-}))
+type Props = {
+  vertical?: boolean
+  onNavigate?: () => void
+}
 
-const NavButtons = () => {
-  const classes = useStyles()
-  const history = useHistory()
+const NavButtons = ({ vertical = false, onNavigate }: Props) => {
+  const linkStyle = {
+    color: 'gray.300',
+    fontWeight: 'medium',
+    transition: 'color 0.2s',
+    _hover: { color: 'brand.400', textDecoration: 'none' },
+  }
+
+  const links = [
+    { to: '/', label: 'Home', external: false },
+    { to: '/about', label: 'About', external: false },
+    { to: '/projects', label: 'Projects', external: false },
+    { to: 'https://github.com/tyfoster97', label: 'GitHub', external: true },
+    { to: 'https://linkedin.com/in/ty-foster', label: 'LinkedIn', external: true },
+  ]
+
+  const Wrapper = vertical ? Stack : HStack
 
   return (
-    <Grid container justifyContent='space-evenly'>
-      <Button
-        className={classes.button}
-        variant='contained'
-        color='primary'
-        onClick={() => history.push('/about')}
-      >
-        About
-      </Button>
-      <Button
-        className={classes.button}
-        variant='contained'
-        color='primary'
-        href='https://github.com/tyfoster97'
-        target='_blank'
-        rel='noopener noreferrer'
-      >
-        GitHub
-      </Button>
-      <Button
-        className={classes.button}
-        variant='contained'
-        color='primary'
-        href='https://linkedin.com/in/ty-foster'
-        target='_blank'
-        rel='noopener noreferrer'
-      >
-        LinkedIn
-      </Button>
-      <Button
-        className={classes.button}
-        variant='contained'
-        color='primary'
-        onClick={() => history.push('/projects')}
-      >
-        Projects
-      </Button>
-    </Grid>
+    <nav>
+      <Wrapper gap={vertical ? 4 : 6} py={vertical ? 4 : 0} align={vertical ? 'flex-start' : 'center'}>
+        {links.map(({ to, label, external }) =>
+          external ? (
+            <Link
+              key={label}
+              href={to}
+              target='_blank'
+              rel='noopener noreferrer'
+              {...linkStyle}
+            >
+              {label}
+            </Link>
+          ) : (
+            <Link
+              key={label}
+              as={RouterLink}
+              to={to}
+              onClick={onNavigate}
+              {...linkStyle}
+            >
+              {label}
+            </Link>
+          )
+        )}
+      </Wrapper>
+    </nav>
   )
 }
 
