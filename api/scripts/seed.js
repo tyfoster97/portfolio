@@ -2,7 +2,7 @@
  * One-time seed script: populates MongoDB with portfolio data from the frontend.
  * Usage: MONGODB_URI=<uri> node api/scripts/seed.js
  */
-const mongoose = require('mongoose')
+const { connectToDatabase } = require('../src/db/connection')
 const Project = require('../src/models/Project')
 const About = require('../src/models/About')
 
@@ -208,16 +208,10 @@ const ABOUT_CATEGORIES = [
 ]
 
 async function seed() {
-  const uri = process.env.MONGODB_URI
-  if (!uri) {
-    console.error('MONGODB_URI environment variable is not set')
-    process.exit(1)
-  }
-
   console.log('Connecting to MongoDB...')
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 })
+  const mongoose = await connectToDatabase()
 
-  console.log('Clearing existing data...')
+  console.log(`Clearing existing data in ${mongoose.connection.name}...`)
   await Project.deleteMany({})
   await About.deleteMany({})
 

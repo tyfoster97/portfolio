@@ -29,3 +29,35 @@ Once Key Vault is wired, delete the `MONGODB_URI` app setting -- the connection 
 
 ## Local development
 Set `MONGODB_URI` in `api/local.settings.json` (gitignored). Leave `KEY_VAULT_URL` empty.
+
+## Environment separation (nonprod vs prod)
+
+The API reads `MONGODB_DB_NAME` to select the database within your Atlas cluster.
+Both databases share the same cluster and its storage limit.
+
+| Environment | Setting value |
+|---|---|
+| Production (Azure) | `portfolio` |
+| Local dev | `portfolio-dev` (default when unset) |
+
+### Add to Azure app settings
+
+In Azure Portal -> Static Web Apps -> Configuration -> Application settings, set
+`MONGODB_DB_NAME` to `portfolio` for production.
+
+### Seed each environment separately
+
+Run these commands from the repository root with `MONGODB_URI` exported in your shell.
+Each run replaces all project and about records in the selected database.
+
+Local dev:
+
+```bash
+MONGODB_DB_NAME=portfolio-dev node api/scripts/seed.js
+```
+
+Production:
+
+```bash
+MONGODB_DB_NAME=portfolio node api/scripts/seed.js
+```
