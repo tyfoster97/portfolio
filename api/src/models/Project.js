@@ -6,6 +6,8 @@ const ProjectSchema = new mongoose.Schema({
   end: { type: Date },
   description: [{ type: String }],
   skills: [{ type: String }],
+  demoUrl: String,
+  imageUrl: String,
   sourceUrl: { type: String },
 }, { timestamps: true })
 

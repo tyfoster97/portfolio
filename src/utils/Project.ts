@@ -2,7 +2,7 @@ export default interface Project {
   name: string
   start: Date
   end?: Date
-  imgUrl?: string
+  imageUrl?: string
   description: string[]
   sourceUrl?: string
   demoUrl?: string
@@ -10,9 +10,9 @@ export default interface Project {
 }
 
 export const getDuration = (p: Project) => {
-  const startStr = `${p.start.getMonth() + 1}/${p.start.getFullYear()} to\n`
+  const startStr = `${p.start.getUTCMonth() + 1}/${p.start.getUTCFullYear()} to\n`
   const endStr = p.end
-    ? `${p.end.getMonth() + 1}/${p.end.getFullYear()}`
+    ? `${p.end.getUTCMonth() + 1}/${p.end.getUTCFullYear()}`
     : 'Present'
   return startStr + endStr
 }

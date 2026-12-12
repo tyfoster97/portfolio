@@ -12,7 +12,7 @@ app.http('projects', {
       const projects = await Project.find({}).sort({ start: -1 }).lean()
       return {
         status: 200,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' },
         body: JSON.stringify(projects),
       }
     } catch (error) {

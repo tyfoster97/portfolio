@@ -37,7 +37,7 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "vite build",
+    "build": "vite build && node -e \"require('node:fs').copyFileSync('staticwebapp.config.json','build/staticwebapp.config.json')\"",
     "preview": "vite preview"
   }
 }
