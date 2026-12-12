@@ -1,37 +1,73 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { Box, Flex, Heading, Text, Button, HStack } from '@chakra-ui/react'
 import SiteHeader from './utils/Header/Header'
 
 const Home = () => {
+  const navigate = useNavigate()
+
   return (
-    <div className='min-h-screen bg-[#0f0f0f] text-slate-100 flex flex-col'>
+    <Box minH='100vh' bg='#0f0f0f' color='gray.100'>
       <SiteHeader />
-      <main className='flex-1 flex items-center justify-center px-6'>
-        <div className='text-center max-w-2xl'>
-          <h1 className='text-5xl sm:text-7xl font-bold text-white mb-6 leading-tight'>
+      <Flex
+        as='main'
+        flex={1}
+        direction='column'
+        align='center'
+        justify='center'
+        minH='100vh'
+        px={6}
+      >
+        <Box textAlign='center' maxW='2xl'>
+          <Heading
+            as='h1'
+            fontSize={{ base: '5xl', sm: '7xl' }}
+            fontWeight='bold'
+            color='white'
+            mb={6}
+            lineHeight='tight'
+          >
             Hi, I'm{' '}
-            <span className='text-indigo-400'>Ty Foster</span>
-          </h1>
-          <p className='text-xl text-slate-400 mb-10'>
+            <Box as='span' color='brand.400'>
+              Ty Foster
+            </Box>
+          </Heading>
+          <Text fontSize='xl' color='gray.400' mb={10}>
             Full-stack developer &amp; cloud engineer
-          </p>
-          <div className='flex flex-col sm:flex-row gap-4 justify-center'>
-            <Link
-              to='/projects'
-              className='inline-block px-8 py-3 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white font-semibold transition-all duration-200 shadow-lg shadow-indigo-500/25'
+          </Text>
+          <HStack
+            gap={4}
+            justify='center'
+            flexWrap='wrap'
+          >
+            <Button
+              size='lg'
+              bg='brand.500'
+              color='white'
+              px={8}
+              _hover={{ bg: 'brand.600' }}
+              transition='all 0.2s'
+              boxShadow='0 10px 25px rgba(99,102,241,0.25)'
+              onClick={() => navigate('/projects')}
             >
               View Projects
-            </Link>
-            <Link
-              to='/about'
-              className='inline-block px-8 py-3 rounded-lg border border-white/20 hover:border-white/40 hover:bg-white/5 text-white font-semibold transition-all duration-200'
+            </Button>
+            <Button
+              size='lg'
+              variant='outline'
+              borderColor='whiteAlpha.300'
+              color='white'
+              px={8}
+              _hover={{ borderColor: 'whiteAlpha.500', bg: 'whiteAlpha.100' }}
+              transition='all 0.2s'
+              onClick={() => navigate('/about')}
             >
               About Me
-            </Link>
-          </div>
-        </div>
-      </main>
-    </div>
+            </Button>
+          </HStack>
+        </Box>
+      </Flex>
+    </Box>
   )
 }
 

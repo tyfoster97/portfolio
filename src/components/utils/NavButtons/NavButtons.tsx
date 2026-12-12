@@ -1,5 +1,6 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router-dom'
+import { HStack, Stack, Link } from '@chakra-ui/react'
 
 type Props = {
   vertical?: boolean
@@ -7,39 +8,50 @@ type Props = {
 }
 
 const NavButtons = ({ vertical = false, onNavigate }: Props) => {
-  const base =
-    'text-slate-300 hover:text-white font-medium transition-colors duration-200'
-  const layout = vertical
-    ? 'flex flex-col gap-4 py-4'
-    : 'flex flex-row items-center gap-6'
+  const linkStyle = {
+    color: 'gray.300',
+    fontWeight: 'medium',
+    transition: 'color 0.2s',
+    _hover: { color: 'brand.400', textDecoration: 'none' },
+  }
+
+  const links = [
+    { to: '/', label: 'Home', external: false },
+    { to: '/about', label: 'About', external: false },
+    { to: '/projects', label: 'Projects', external: false },
+    { to: 'https://github.com/tyfoster97', label: 'GitHub', external: true },
+    { to: 'https://linkedin.com/in/ty-foster', label: 'LinkedIn', external: true },
+  ]
+
+  const Wrapper = vertical ? Stack : HStack
 
   return (
-    <nav className={layout}>
-      <Link to='/' className={base} onClick={onNavigate}>
-        Home
-      </Link>
-      <Link to='/about' className={base} onClick={onNavigate}>
-        About
-      </Link>
-      <Link to='/projects' className={base} onClick={onNavigate}>
-        Projects
-      </Link>
-      <a
-        href='https://github.com/tyfoster97'
-        target='_blank'
-        rel='noopener noreferrer'
-        className={base}
-      >
-        GitHub
-      </a>
-      <a
-        href='https://linkedin.com/in/ty-foster'
-        target='_blank'
-        rel='noopener noreferrer'
-        className={base}
-      >
-        LinkedIn
-      </a>
+    <nav>
+      <Wrapper gap={vertical ? 4 : 6} py={vertical ? 4 : 0} align={vertical ? 'flex-start' : 'center'}>
+        {links.map(({ to, label, external }) =>
+          external ? (
+            <Link
+              key={label}
+              href={to}
+              target='_blank'
+              rel='noopener noreferrer'
+              {...linkStyle}
+            >
+              {label}
+            </Link>
+          ) : (
+            <Link
+              key={label}
+              as={RouterLink}
+              to={to}
+              onClick={onNavigate}
+              {...linkStyle}
+            >
+              {label}
+            </Link>
+          )
+        )}
+      </Wrapper>
     </nav>
   )
 }

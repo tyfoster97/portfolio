@@ -1,4 +1,5 @@
 import React from 'react'
+import { Heading, SimpleGrid, Box, Flex, Badge } from '@chakra-ui/react'
 import { PageWrapper } from '../utils'
 import ABOUT from './data'
 
@@ -6,31 +7,50 @@ const About = () => {
   return (
     <PageWrapper>
       <>
-        <h1 className='text-4xl font-bold text-white mb-10'>{ABOUT.name}</h1>
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+        <Heading size='3xl' color='white' mb={10}>
+          {ABOUT.name}
+        </Heading>
+        <SimpleGrid columns={{ base: 1, md: 2 }} gap={6}>
           {ABOUT.items &&
             ABOUT.items.map((category) => (
-              <div
+              <Box
                 key={category.name}
-                className='rounded-xl border border-white/10 bg-white/5 p-6 hover:border-indigo-500/40 hover:bg-white/[0.07] transition-all duration-200'
+                borderRadius='xl'
+                border='1px solid'
+                borderColor='whiteAlpha.100'
+                bg='whiteAlpha.50'
+                p={6}
+                transition='all 0.2s'
+                _hover={{
+                  borderColor: 'rgba(99,102,241,0.4)',
+                  bg: 'rgba(255,255,255,0.07)',
+                }}
               >
-                <h2 className='text-lg font-semibold text-indigo-300 mb-4'>
+                <Heading size='sm' color='brand.300' mb={4}>
                   {category.name}
-                </h2>
-                <div className='flex flex-wrap gap-2'>
+                </Heading>
+                <Flex wrap='wrap' gap={2}>
                   {category.items &&
                     category.items.map((item) => (
-                      <span
+                      <Badge
                         key={`${category.name}-${item}`}
-                        className='px-3 py-1 rounded-full text-sm font-medium bg-white/10 text-slate-300 border border-white/10'
+                        px={3}
+                        py={1}
+                        borderRadius='full'
+                        fontSize='sm'
+                        fontWeight='medium'
+                        bg='whiteAlpha.100'
+                        color='gray.300'
+                        border='1px solid'
+                        borderColor='whiteAlpha.100'
                       >
                         {item}
-                      </span>
+                      </Badge>
                     ))}
-                </div>
-              </div>
+                </Flex>
+              </Box>
             ))}
-        </div>
+        </SimpleGrid>
       </>
     </PageWrapper>
   )

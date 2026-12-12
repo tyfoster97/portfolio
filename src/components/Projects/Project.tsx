@@ -1,4 +1,13 @@
 import React from 'react'
+import {
+  Box,
+  Flex,
+  Heading,
+  Text,
+  Badge,
+  Link,
+  Separator,
+} from '@chakra-ui/react'
 import Project, { getDuration } from '../../utils/Project'
 
 const defaultProject: Project = {
@@ -17,74 +26,113 @@ const ProjectCard = ({ project }: Props) => {
   const { name, description, skills, sourceUrl, demoUrl, imageUrl } = project
 
   return (
-    <div className='flex flex-col rounded-xl border border-white/10 bg-white/5 p-6 hover:border-indigo-500/40 hover:bg-white/[0.07] transition-all duration-200 h-full'>
+    <Flex
+      direction='column'
+      borderRadius='xl'
+      border='1px solid'
+      borderColor='whiteAlpha.100'
+      bg='whiteAlpha.50'
+      p={6}
+      h='full'
+      transition='all 0.2s'
+      _hover={{
+        borderColor: 'rgba(99,102,241,0.4)',
+        bg: 'rgba(255,255,255,0.07)',
+      }}
+    >
       {/* Header */}
-      <div className='mb-4'>
-        <h3 className='text-lg font-semibold text-white'>{name}</h3>
-        <p className='text-sm text-slate-400 mt-1'>{getDuration(project)}</p>
-      </div>
+      <Box mb={4}>
+        <Heading as='h3' size='sm' color='white'>
+          {name}
+        </Heading>
+        <Text fontSize='sm' color='gray.400' mt={1}>
+          {getDuration(project)}
+        </Text>
+      </Box>
 
       {/* Image */}
       {imageUrl && (
-        <img
+        <Box as='img'
           src={imageUrl}
           alt={`${name} screenshot`}
-          className='rounded-lg mb-4 w-full object-cover'
+          borderRadius='lg'
+          mb={4}
+          w='full'
+          objectFit='cover'
         />
       )}
 
       {/* Description */}
       {description && description.length > 0 && (
-        <ul className='space-y-1 mb-4 flex-1'>
+        <Box as='ul' listStyleType='none' p={0} m={0} mb={4} flex={1}>
           {description.map((line, i) => (
-            <li key={i} className='text-sm text-slate-300 flex gap-2'>
-              <span className='text-indigo-400 flex-shrink-0 mt-0.5'>›</span>
-              <span>{line}</span>
-            </li>
+            <Flex key={i} as='li' gap={2} fontSize='sm' color='gray.300' mb={1}>
+              <Text as='span' color='brand.400' flexShrink={0} mt='1px'>›</Text>
+              <Text as='span'>{line}</Text>
+            </Flex>
           ))}
-        </ul>
+        </Box>
       )}
 
       {/* Skills */}
       {skills.length > 0 && (
-        <div className='flex flex-wrap gap-1.5 mb-4'>
+        <Flex wrap='wrap' gap='1.5' mb={4}>
           {skills.map((skill) => (
-            <span
+            <Badge
               key={skill}
-              className='px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
+              px={2}
+              py='0.5'
+              borderRadius='full'
+              fontSize='xs'
+              fontWeight='medium'
+              bg='rgba(99,102,241,0.2)'
+              color='brand.300'
+              border='1px solid'
+              borderColor='rgba(99,102,241,0.3)'
             >
               {skill}
-            </span>
+            </Badge>
           ))}
-        </div>
+        </Flex>
       )}
 
       {/* Links */}
       {(demoUrl || sourceUrl) && (
-        <div className='flex gap-3 mt-auto pt-4 border-t border-white/10'>
-          {demoUrl && (
-            <a
-              href={demoUrl}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-sm text-indigo-400 hover:text-indigo-300 font-medium transition-colors duration-200'
-            >
-              View Demo →
-            </a>
-          )}
-          {sourceUrl && (
-            <a
-              href={sourceUrl}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='text-sm text-indigo-400 hover:text-indigo-300 font-medium transition-colors duration-200'
-            >
-              View Source →
-            </a>
-          )}
-        </div>
+        <Box mt='auto' pt={4}>
+          <Separator borderColor='whiteAlpha.100' mb={4} />
+          <Flex gap={3}>
+            {demoUrl && (
+              <Link
+                href={demoUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                fontSize='sm'
+                color='brand.400'
+                fontWeight='medium'
+                _hover={{ color: 'brand.300', textDecoration: 'none' }}
+                transition='color 0.2s'
+              >
+                View Demo →
+              </Link>
+            )}
+            {sourceUrl && (
+              <Link
+                href={sourceUrl}
+                target='_blank'
+                rel='noopener noreferrer'
+                fontSize='sm'
+                color='brand.400'
+                fontWeight='medium'
+                _hover={{ color: 'brand.300', textDecoration: 'none' }}
+                transition='color 0.2s'
+              >
+                View Source →
+              </Link>
+            )}
+          </Flex>
+        </Box>
       )}
-    </div>
+    </Flex>
   )
 }
 

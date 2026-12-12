@@ -1,4 +1,5 @@
 import React from 'react'
+import { Box, Container } from '@chakra-ui/react'
 import SiteHeader from '../Header/Header'
 
 type Props = {
@@ -7,10 +8,12 @@ type Props = {
 
 const PageWrapper = ({ children }: Props) => {
   return (
-    <div className='min-h-screen bg-[#0f0f0f] text-slate-100'>
+    <Box minH='100vh' bg='#0f0f0f' color='gray.100'>
       <SiteHeader />
-      <main className='max-w-5xl mx-auto px-6 pt-24 pb-20'>{children}</main>
-    </div>
+      <Container as='main' maxW='5xl' px={6} pt={24} pb={20}>
+        {children}
+      </Container>
+    </Box>
   )
 }
 

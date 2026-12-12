@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router-dom'
+import { Box, Flex, Link } from '@chakra-ui/react'
 import NavButtons from '../NavButtons/NavButtons'
 
 const SiteHeader = () => {
@@ -13,51 +14,82 @@ const SiteHeader = () => {
   }, [])
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#0f0f0f]/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
-      }`}
+    <Box
+      as='header'
+      position='fixed'
+      top={0}
+      left={0}
+      right={0}
+      zIndex={100}
+      transition='all 0.3s'
+      bg={scrolled ? 'rgba(15,15,15,0.95)' : 'transparent'}
+      backdropFilter={scrolled ? 'blur(12px)' : undefined}
+      boxShadow={scrolled ? 'lg' : 'none'}
     >
-      <div className='max-w-5xl mx-auto px-6 h-16 flex items-center justify-between'>
+      <Flex
+        maxW='5xl'
+        mx='auto'
+        px={6}
+        h={16}
+        align='center'
+        justify='space-between'
+      >
         {/* Logo */}
         <Link
+          as={RouterLink}
           to='/'
-          className='text-white font-bold text-xl tracking-tight hover:text-indigo-400 transition-colors duration-200'
+          color='white'
+          fontWeight='bold'
+          fontSize='xl'
+          letterSpacing='tight'
+          _hover={{ color: 'brand.400', textDecoration: 'none' }}
+          transition='color 0.2s'
         >
           Ty Foster
         </Link>
 
         {/* Desktop nav */}
-        <div className='hidden md:flex'>
+        <Box display={{ base: 'none', md: 'flex' }}>
           <NavButtons />
-        </div>
+        </Box>
 
         {/* Mobile hamburger */}
-        <button
-          className='md:hidden text-slate-300 hover:text-white p-2 transition-colors duration-200'
+        <Box
+          as='button'
+          display={{ base: 'flex', md: 'none' }}
+          color='gray.300'
+          p={2}
+          transition='color 0.2s'
+          _hover={{ color: 'white' }}
           onClick={() => setMenuOpen((v) => !v)}
           aria-label='Toggle menu'
           aria-expanded={menuOpen}
         >
           {menuOpen ? (
-            <svg className='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+            <svg width='24' height='24' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
               <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M6 18L18 6M6 6l12 12' />
             </svg>
           ) : (
-            <svg className='w-6 h-6' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+            <svg width='24' height='24' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
               <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 6h16M4 12h16M4 18h16' />
             </svg>
           )}
-        </button>
-      </div>
+        </Box>
+      </Flex>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className='md:hidden bg-[#0f0f0f]/98 border-t border-white/10 px-6'>
+        <Box
+          display={{ md: 'none' }}
+          bg='rgba(15,15,15,0.98)'
+          borderTop='1px solid'
+          borderColor='whiteAlpha.100'
+          px={6}
+        >
           <NavButtons vertical onNavigate={() => setMenuOpen(false)} />
-        </div>
+        </Box>
       )}
-    </header>
+    </Box>
   )
 }
 
