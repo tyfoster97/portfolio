@@ -1,20 +1,22 @@
 import React from 'react'
 import { Heading, SimpleGrid, Box, Flex, Badge } from '@chakra-ui/react'
 import { PageWrapper } from '../utils'
-import ABOUT from './data'
+import { useEntries } from '../../utils/portfolioData'
 
 const About = () => {
+  const { entries, status } = useEntries('about')
   return (
     <PageWrapper>
       <>
         <Heading size='3xl' color='white' mb={10}>
-          {ABOUT.name}
+          About Me
         </Heading>
+        {status && <p role='status'>{status}</p>}
+        {!status && !entries.length && <p>No entries yet.</p>}
         <SimpleGrid columns={{ base: 1, md: 2 }} gap={6}>
-          {ABOUT.items &&
-            ABOUT.items.map((category) => (
+          {entries.map((category) => (
               <Box
-                key={category.name}
+                key={category._id}
                 borderRadius='xl'
                 border='1px solid'
                 borderColor='whiteAlpha.100'

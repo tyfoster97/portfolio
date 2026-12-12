@@ -1,6 +1,7 @@
 import React from 'react'
 import {
   Box,
+  Image,
   Flex,
   Heading,
   Text,
@@ -52,7 +53,7 @@ const ProjectCard = ({ project }: Props) => {
 
       {/* Image */}
       {imageUrl && (
-        <Box as='img'
+        <Image
           src={imageUrl}
           alt={`${name} screenshot`}
           borderRadius='lg'

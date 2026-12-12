@@ -12,7 +12,7 @@ app.http('about', {
       const categories = await About.find({}).lean()
       return {
         status: 200,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' },
         body: JSON.stringify(categories),
       }
     } catch (error) {
